@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>OnDrawGizmosSelected – Interactive Breakdown</title>
+
+<style>
+/* ───────── GLOBAL RESET ───────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* ───────── BACKGROUND ───────── */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1a2a6c, #000000 60%);
+  color: #eaeaea;
+  overflow-x: hidden;
+}
+
+/* Animated gradient overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 0, 150, 0.15),
+    rgba(0, 200, 255, 0.15),
+    rgba(0, 255, 150, 0.15)
+  );
+  animation: bgShift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes bgShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(45deg); }
+}
+
+/* ───────── LAYOUT ───────── */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 80px 40px;
+}
+
+/* ───────── HEADLINE ───────── */
+h1 {
+  font-size: 3.5rem;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #6dd5ff, #c77dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  opacity: 0.7;
+  margin-bottom: 50px;
+}
+
+/* ───────── CODE PANEL ───────── */
+.code-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 30px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+
+.code-line {
+  font-size: 1.1rem;
+  line-height: 2;
+  white-space: nowrap;
+}
+
+/* ───────── TOKEN STYLE ───────── */
+.token {
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.token:hover {
+  background: rgba(120, 180, 255, 0.25);
+  box-shadow: 0 0 20px rgba(120,180,255,0.6);
+}
+
+/* Active token */
+.token.active {
+  background: linear-gradient(135deg, #6dd5ff, #c77dff);
+  color: black;
+  box-shadow: 0 0 30px rgba(199,125,255,0.8);
+}
+
+/* ───────── INFO PANEL ───────── */
+.info-panel {
+  margin-top: 40px;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.45);
+  border-left: 4px solid #6dd5ff;
+  border-radius: 12px;
+  min-height: 120px;
+  transition: all 0.3s ease;
+}
+
+.info-title {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #6dd5ff;
+}
+
+.info-text {
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+/* ───────── FOOT NOTE ───────── */
+.note {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>OnDrawGizmosSelected</h1>
+  <div class="subtitle">
+    Token-by-Token • Visual • Interactive • Unity Editor Insight
+  </div>
+
+  <div class="code-panel">
+
+    <div class="code-line">
+      <span class="token" data-title="#if" data-info="Preprocessor directive. This code exists only under specific compilation conditions.">
+        #if
+      </span>
+
+      <span class="token" data-title="UNITY_EDITOR" data-info="A Unity-defined symbol. True only inside the Unity Editor. This code will NOT be included in builds.">
+        UNITY_EDITOR
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="void" data-info="Return type. This method does not return any value.">
+        void
+      </span>
+
+      <span class="token" data-title="OnDrawGizmosSelected" data-info="Unity Editor callback. Called ONLY when the GameObject is selected in the Scene view.">
+        OnDrawGizmosSelected
+      </span>
+
+      <span class="token" data-title="()" data-info="Method signature. No parameters are passed into this function.">
+        ()
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="{" data-info="Scope begins. Everything inside runs during the gizmo draw event.">
+        {
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="if" data-info="Conditional logic. Prevents errors if a reference is missing.">
+        if
+      </span>
+
+      <span class="token" data-title="(!groundCheck)" data-info="Checks whether the Transform reference is null (not assigned).">
+        (!groundCheck)
+      </span>
+
+      <span class="token" data-title="return" data-info="Stops execution immediately. No gizmos will be drawn.">
+        return;
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="Gizmos.color" data-info="Sets the drawing color for all subsequent Gizmos.">
+        Gizmos.color
+      </span>
+
+      <span class="token" data-title="=" data-info="Assignment operator.">
+        =
+      </span>
+
+      <span class="token" data-title="Color.green" data-info="Unity's predefined green color. Used for visibility in the Scene view.">
+        Color.green;
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="Gizmos.DrawWireSphere" data-info="Draws a wireframe sphere in the Scene view for debugging and visualization.">
+        Gizmos.DrawWireSphere
+      </span>
+
+      <span class="token" data-title="(groundCheck.position, groundCheckRadius)" data-info="Center = groundCheck position. Radius = groundCheckRadius. Visualizes ground detection.">
+        (groundCheck.position, groundCheckRadius);
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="}" data-info="Scope ends.">
+        }
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="token" data-title="#endif" data-info="Ends the preprocessor condition. Code above exists only in the Editor.">
+        #endif
+      </span>
+    </div>
+
+  </div>
+
+  <div class="info-panel" id="infoPanel">
+    <div class="info-title">Hover or click a token</div>
+    <div class="info-text">
+      Each token explains *exactly* what Unity is doing at Editor-time.
+    </div>
+  </div>
+
+  <div class="note">
+    Designed for deep code understanding • Editor-only visualization • Zero runtime cost
+  </div>
+
+</div>
+
+<script>
+const tokens = document.querySelectorAll(".token");
+const infoPanel = document.getElementById("infoPanel");
+const titleEl = infoPanel.querySelector(".info-title");
+const textEl = infoPanel.querySelector(".info-text");
+
+tokens.forEach(token => {
+  token.addEventListener("mouseenter", () => {
+    if (!token.classList.contains("active")) {
+      titleEl.textContent = token.dataset.title;
+      textEl.textContent = token.dataset.info;
+    }
+  });
+
+  token.addEventListener("click", () => {
+    tokens.forEach(t => t.classList.remove("active"));
+    token.classList.add("active");
+    titleEl.textContent = token.dataset.title;
+    textEl.textContent = token.dataset.info;
+  });
+});
+</script>
+
+</body>
+</html>
